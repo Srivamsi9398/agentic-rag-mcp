@@ -1,0 +1,39 @@
+{
+  "questions": 2000,
+  "corpus": {
+    "documents": 20958,
+    "chunks": 30249,
+    "dim": 384,
+    "model": "BAAI/bge-small-en-v1.5"
+  },
+  "results": {
+    "dense (bge-small + FAISS)": {
+      "recall@1": 0.549,
+      "recall@5": 0.7795,
+      "recall@10": 0.8395,
+      "mrr@10": 0.6455,
+      "ms_per_query": 0.61
+    },
+    "bm25": {
+      "recall@1": 0.694,
+      "recall@5": 0.8625,
+      "recall@10": 0.893,
+      "mrr@10": 0.7657,
+      "ms_per_query": 46.79
+    },
+    "hybrid (RRF)": {
+      "recall@1": 0.6765,
+      "recall@5": 0.879,
+      "recall@10": 0.927,
+      "mrr@10": 0.7635,
+      "ms_per_query": 47.4
+    },
+    "hybrid + cross-encoder rerank": {
+      "recall@1": 0.856,
+      "recall@5": 0.952,
+      "recall@10": 0.962,
+      "mrr@10": 0.8987,
+      "ms_per_query": 106.75
+    }
+  }
+}
